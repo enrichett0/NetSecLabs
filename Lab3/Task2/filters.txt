@@ -1,0 +1,13 @@
+Wireshark display filters and steps (capture-8.pcap):
+
+1. Detect initial 4-way handshake (frames 86-89) and replayed Message 3 (frame 270, Message 4 at frame 271):
+   eapol
+
+2. Inspect encrypted data frames from the victim STA (a4:83:e7:06:57:69) and observe PN reset to 0x01 at frame 302:
+   wlan.ta == a4:83:e7:06:57:69 && wlan.ccmp.extiv
+
+3. Isolate colliding frames at PN = 12 (frame 192 pre-KRACK, frame 375 post-KRACK):
+   wlan.ta == a4:83:e7:06:57:69 && wlan.ccmp.extiv == 0x00000000000c
+
+4. Recover plaintext login request by XORing CCMP payloads (skipping 48 B headers and 8 B MIC) with expense-form.txt:
+   python xor.py

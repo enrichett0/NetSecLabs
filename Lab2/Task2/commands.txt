@@ -1,0 +1,7 @@
+tshark commands (captureTask2.pcap):
+
+1. Pivot on known C2 domain to retrieve JA4 fingerprint (frame 3313):
+   tshark -r captureTask2.pcap -Y 'tls.handshake.type == 1 && tls.handshake.extensions_server_name contains "syncbridge.example"' -T fields -e frame.number -e tls.handshake.extensions_server_name -e tls.handshake.ja4
+
+2. Extract all ClientHello frames matching the malware JA4 fingerprint:
+   tshark -r captureTask2.pcap -Y 'tls.handshake.ja4 == "t13d1516h2_8daaf6152771_9829734ff3cf"' -T fields -e frame.number -e tls.handshake.extensions_server_name

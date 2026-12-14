@@ -1,0 +1,6 @@
+DataDirectory ./tor_data
+HiddenServiceDir ./hidden_service
+HiddenServiceVersion 3
+HiddenServicePort 80 127.0.0.1:8080
+SocksPort 9050 ExtendedErrors
+Log notice stdout

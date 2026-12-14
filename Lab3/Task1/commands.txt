@@ -1,0 +1,9 @@
+1. Generate targeted dictionary (Acme000000 - Acme999999):
+   python generate_wordlist.py
+
+2. Crack WPA2-Personal 4-way handshake exported from Wireshark (Acme-WiFi, BSSID 00:1a:1e:aa:df:df):
+   aircrack-ng -w wordlist.txt craccare.pcap
+
+3. Decrypt WiFiCrack.pcap in Wireshark:
+   Edit -> Preferences -> Protocols -> IEEE 802.11 -> Decryption keys
+   Key type: wpa-pwd | Key: Acme898136:Acme-WiFi

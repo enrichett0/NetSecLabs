@@ -1,0 +1,10 @@
+Wireshark display filters (capture-8.pcap):
+
+1. Locate admin login anchor (frame 2044, TSval = 1814145660, TSecr = 260408975, K = 1553736685):
+   http.request.method == "POST"
+
+2. Isolate admin host traffic (K +/- 1000 ticks):
+   http.request && tcp.options.timestamp.tsval - tcp.options.timestamp.tsecr > 1553735685 && tcp.options.timestamp.tsval - tcp.options.timestamp.tsecr < 1553737685
+
+3. Extract X-Trace header fragments:
+   Custom column on field: http.request.line (Field Occurrence = 4)

@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*.key
+*.crt
+*.exe
+wordlist.txt
+tor_data/
+hidden_service/
